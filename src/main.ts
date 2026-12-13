@@ -1,5 +1,5 @@
 import "./style.css";
-import { loadPdf } from "./pdf";
+import { extractPdfText, loadPdf } from "./pdf";
 
 const app = document.querySelector<HTMLElement>("#app");
 
@@ -25,13 +25,16 @@ app.innerHTML = `
     <p id="pdf-status" class="status" aria-live="polite">
       No PDF selected.
     </p>
+
+    <pre id="text-preview" class="preview" hidden></pre>
   </section>
 `;
 
 const fileInput = document.querySelector<HTMLInputElement>("#pdf-file");
 const status = document.querySelector<HTMLElement>("#pdf-status");
+const preview = document.querySelector<HTMLElement>("#text-preview");
 
-if (!fileInput || !status) {
+if (!fileInput || !status || !preview) {
   throw new Error("converter elements not found");
 }
 
@@ -43,17 +46,44 @@ fileInput.addEventListener("change", async () => {
     return;
   }
 
+  preview.hidden = true;
+  preview.textContent = "";
+
   status.textContent = `Loading ${file.name}...`;
 
   try {
     const pdf = await loadPdf(file);
 
-    const pageLabel = pdf.numPages === 1 ? "page" : "pages";
-    status.textContent = `${file.name} · ${pdf.numPages} ${pageLabel}`;
+    try {
+      const pageLabel = pdf.numPages === 1 ? "page" : "pages";
 
-    await pdf.loadingTask.destroy();
+      status.textContent =
+        `Extracting text from ${pdf.numPages} ${pageLabel}...`;
+
+      const text = await extractPdfText(pdf);
+
+      if (!text.trim()) {
+        status.textContent = `${file.name} · No selectable text found.`;
+        return;
+      }
+
+      status.textContent =
+        `${file.name} · ${pdf.numPages} ${pageLabel} · Text extracted`;
+
+      const previewLimit = 8000;
+      const previewText = text.slice(0, previewLimit);
+
+      preview.textContent =
+        text.length > previewLimit
+          ? `${previewText}\n\n[preview truncated]`
+          : previewText;
+
+      preview.hidden = false;
+    } finally {
+      await pdf.loadingTask.destroy();
+    }
   } catch (error) {
     console.error(error);
-    status.textContent = "Could not open this PDF.";
+    status.textContent = "Could not process this PDF.";
   }
 });

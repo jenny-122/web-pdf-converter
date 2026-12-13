@@ -55,3 +55,15 @@ body {
 .status {
   margin-top: 1rem;
 }
+
+.preview {
+  max-height: 24rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  white-space: pre-wrap;
+}
