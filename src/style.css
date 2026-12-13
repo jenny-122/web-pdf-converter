@@ -1,0 +1,38 @@
+:root {
+  font-family: system-ui, sans-serif;
+
+  --background: #ffffff;
+  --surface: #f7f7f8;
+  --text: #1f1f1f;
+  --text-secondary: #666666;
+  --accent: #5b4fcf;
+  --border: #d9d9df;
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+#app {
+  width: min(100% - 2rem, 48rem);
+  margin: 0 auto;
+}
+
+.converter {
+  padding: 3rem 0;
+}
+
+.converter h1 {
+  margin: 0;
+}
+
+.converter p {
+  color: var(--text-secondary);
+}
