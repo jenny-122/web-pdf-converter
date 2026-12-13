@@ -51,7 +51,7 @@ fileInput.addEventListener("change", async () => {
     const pageLabel = pdf.numPages === 1 ? "page" : "pages";
     status.textContent = `${file.name} · ${pdf.numPages} ${pageLabel}`;
 
-    await pdf.destroy();
+    await pdf.loadingTask.destroy();
   } catch (error) {
     console.error(error);
     status.textContent = "Could not open this PDF.";
