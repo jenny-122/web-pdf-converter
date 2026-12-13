@@ -12,14 +12,21 @@ app.innerHTML = `
     <h1>Web PDF Converter</h1>
     <p>Convert text-based PDF files to plain text or Markdown.</p>
 
-    <label class="file-picker" for="pdf-file">
-      Choose a PDF
-    </label>
+    <div class="file-actions">
+      <button id="choose-pdf" type="button">
+        Choose a PDF
+      </button>
+
+      <button id="clear-pdf" type="button" hidden>
+        Clear
+      </button>
+    </div>
 
     <input
       id="pdf-file"
       type="file"
       accept="application/pdf,.pdf"
+      hidden
     />
 
     <p id="pdf-status" class="status" aria-live="polite">
@@ -31,18 +38,38 @@ app.innerHTML = `
 `;
 
 const fileInput = document.querySelector<HTMLInputElement>("#pdf-file");
+const chooseButton =
+  document.querySelector<HTMLButtonElement>("#choose-pdf");
+const clearButton =
+  document.querySelector<HTMLButtonElement>("#clear-pdf");
 const status = document.querySelector<HTMLElement>("#pdf-status");
 const preview = document.querySelector<HTMLElement>("#text-preview");
 
-if (!fileInput || !status || !preview) {
+if (!fileInput || !chooseButton || !clearButton || !status || !preview) {
   throw new Error("converter elements not found");
 }
+
+chooseButton.addEventListener("click", () => {
+  fileInput.value = "";
+  fileInput.click();
+});
+
+clearButton.addEventListener("click", () => {
+  fileInput.value = "";
+
+  chooseButton.textContent = "Choose a PDF";
+  clearButton.hidden = true;
+
+  status.textContent = "No PDF selected.";
+
+  preview.textContent = "";
+  preview.hidden = true;
+});
 
 fileInput.addEventListener("change", async () => {
   const file = fileInput.files?.[0];
 
   if (!file) {
-    status.textContent = "No PDF selected.";
     return;
   }
 
@@ -79,6 +106,9 @@ fileInput.addEventListener("change", async () => {
           : previewText;
 
       preview.hidden = false;
+
+      chooseButton.textContent = "Change PDF";
+      clearButton.hidden = false;
     } finally {
       await pdf.loadingTask.destroy();
     }
