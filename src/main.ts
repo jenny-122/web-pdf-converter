@@ -1,4 +1,6 @@
+import "./appearance.css";
 import "./style.css";
+import { mountAppearanceSettings } from "./settings";
 import { extractPdfText, loadPdf } from "./pdf";
 
 const app = document.querySelector<HTMLElement>("#app");
@@ -9,8 +11,13 @@ if (!app) {
 
 app.innerHTML = `
   <section class="converter">
-    <h1>Web PDF Converter</h1>
-    <p>Convert text-based PDF files to plain text or Markdown.</p>
+    <header class="converter-header">
+      <div>
+        <h1>Web PDF Converter</h1>
+        <p>Convert text-based PDF files to plain text or Markdown.</p>
+      </div>
+      <div id="appearance-settings"></div>
+    </header>
 
     <div class="file-actions">
       <button id="choose-pdf" type="button">
@@ -37,6 +44,7 @@ app.innerHTML = `
   </section>
 `;
 
+const appearanceHost = document.querySelector<HTMLElement>("#appearance-settings");
 const fileInput = document.querySelector<HTMLInputElement>("#pdf-file");
 const chooseButton =
   document.querySelector<HTMLButtonElement>("#choose-pdf");
@@ -45,9 +53,13 @@ const clearButton =
 const status = document.querySelector<HTMLElement>("#pdf-status");
 const preview = document.querySelector<HTMLElement>("#text-preview");
 
-if (!fileInput || !chooseButton || !clearButton || !status || !preview) {
+if (!appearanceHost || !fileInput || !chooseButton || !clearButton || !status || !preview) {
   throw new Error("converter elements not found");
 }
+
+mountAppearanceSettings(appearanceHost, {
+  storageKey: "pdf-converter:appearance",
+});
 
 chooseButton.addEventListener("click", () => {
   fileInput.value = "";

@@ -1,23 +1,13 @@
 :root {
-  font-family: system-ui, sans-serif;
-
-  --background: #ffffff;
-  --surface: #f7f7f8;
-  --text: #1f1f1f;
-  --text-secondary: #666666;
-  --accent: #5b4fcf;
-  --border: #d9d9df;
   --radius: 0.5rem;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--text);
+  background: var(--background-color);
+  color: var(--text-color);
 }
 
 #app {
@@ -25,17 +15,18 @@ body {
   margin: 0 auto;
 }
 
-.converter {
-  padding: 3rem 0;
+.converter { padding: 3rem 0; }
+
+.converter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.converter h1 {
-  margin: 0;
-}
-
-.converter > p {
-  color: var(--text-secondary);
-}
+.converter h1 { margin: 0; }
+.converter > p, .converter-header p { color: var(--muted-color); }
 
 .file-actions {
   display: flex;
@@ -46,40 +37,35 @@ body {
 
 .file-actions button {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font: inherit;
   cursor: pointer;
 }
 
 #choose-pdf {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--background);
+  border-color: var(--text-color);
+  background: var(--text-color);
+  color: var(--background-color);
 }
 
 #clear-pdf {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--surface-color);
+  color: var(--text-color);
 }
 
-.file-actions button[hidden],
-.preview[hidden] {
-  display: none;
-}
-
-.status {
-  margin-top: 1rem;
-}
+.file-actions button[hidden], .preview[hidden] { display: none; }
+.status { margin-top: 1rem; }
 
 .preview {
   max-height: 24rem;
   margin-top: 1.5rem;
   padding: 1rem;
   overflow: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   white-space: pre-wrap;
 }
