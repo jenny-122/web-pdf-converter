@@ -68,7 +68,7 @@ export function mountAppearanceSettings(host: HTMLElement, options: Options): vo
               aria-label="Settings" aria-controls="appearance-panel"
               aria-expanded="false">⚙</button>
       <button class="appearance-button" id="appearance-toggle" type="button"
-              aria-label="Switch to dark mode">☾</button>
+              aria-label="Switch to dark mode">☾︎</button>
       <div class="appearance-panel" id="appearance-panel" hidden>
         <label for="appearance-theme">Theme</label>
         <select id="appearance-theme">
@@ -117,7 +117,7 @@ export function mountAppearanceSettings(host: HTMLElement, options: Options): vo
     mode.value = settings.appearance;
     font.value = settings.font;
     if (highlight) highlight.value = settings.highlight;
-    toggle.textContent = currentMode() === "dark" ? "☾" : "☀";
+    toggle.textContent = currentMode() === "dark" ? "☾︎" : "☀︎";
     toggle.setAttribute(
       "aria-label",
       currentMode() === "dark" ? "Switch to light mode" : "Switch to dark mode",
