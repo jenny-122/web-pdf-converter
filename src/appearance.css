@@ -127,6 +127,12 @@ mark {
   cursor: pointer;
 }
 
+.appearance-icon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .appearance-panel {
   position: absolute;
   top: calc(100% + 0.5rem);

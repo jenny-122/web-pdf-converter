@@ -15,6 +15,37 @@ type Options = {
   showHighlight?: boolean;
 };
 
+const settingsIcon = `
+  <svg class="appearance-icon" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M12 2.75v2.1M12 19.15v2.1M2.75 12h2.1M19.15 12h2.1"></path>
+    <path d="M5.46 5.46l1.49 1.49M17.05 17.05l1.49 1.49"></path>
+    <path d="M18.54 5.46l-1.49 1.49M6.95 17.05l-1.49 1.49"></path>
+    <circle cx="12" cy="12" r="6.2"></circle>
+  </svg>
+`;
+
+const sunIcon = `
+  <svg class="appearance-icon" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+       aria-hidden="true">
+    <circle cx="12" cy="12" r="3.5"></circle>
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"></path>
+    <path d="M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42"></path>
+    <path d="M18.72 5.28L17.3 6.7M6.7 17.3l-1.42 1.42"></path>
+  </svg>
+`;
+
+const moonIcon = `
+  <svg class="appearance-icon" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+  </svg>
+`;
+
 function loadSettings(storageKey: string): Settings {
   let saved: Partial<Settings> | null = null;
 
@@ -66,9 +97,9 @@ export function mountAppearanceSettings(host: HTMLElement, options: Options): vo
     <div class="appearance-controls">
       <button class="appearance-button" id="appearance-button" type="button"
               aria-label="Settings" aria-controls="appearance-panel"
-              aria-expanded="false">⚙</button>
+              aria-expanded="false">${settingsIcon}</button>
       <button class="appearance-button" id="appearance-toggle" type="button"
-              aria-label="Switch to dark mode">☾︎</button>
+              aria-label="Switch to dark mode">${moonIcon}</button>
       <div class="appearance-panel" id="appearance-panel" hidden>
         <label for="appearance-theme">Theme</label>
         <select id="appearance-theme">
@@ -117,7 +148,7 @@ export function mountAppearanceSettings(host: HTMLElement, options: Options): vo
     mode.value = settings.appearance;
     font.value = settings.font;
     if (highlight) highlight.value = settings.highlight;
-    toggle.textContent = currentMode() === "dark" ? "☾︎" : "☀︎";
+    toggle.innerHTML = currentMode() === "dark" ? moonIcon : sunIcon;
     toggle.setAttribute(
       "aria-label",
       currentMode() === "dark" ? "Switch to light mode" : "Switch to dark mode",
