@@ -109,8 +109,18 @@ mark {
 
 .appearance-controls {
   position: relative;
-  display: flex;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  width: 100%;
+}
+
+#appearance-button {
+  grid-column: 1;
+}
+
+#appearance-toggle {
+  grid-column: 3;
 }
 
 .appearance-button {
@@ -136,7 +146,8 @@ mark {
 .appearance-panel {
   position: absolute;
   top: calc(100% + 0.5rem);
-  right: 0;
+  left: 0;
+  right: auto;
   z-index: 20;
   box-sizing: border-box;
   width: min(17rem, calc(100vw - 2rem));
@@ -167,13 +178,6 @@ mark {
   background: var(--background-color);
   color: var(--text-color);
   font: inherit;
-}
-
-@media (max-width: 640px) {
-  .appearance-panel {
-    left: 0;
-    right: auto;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -19,24 +19,15 @@ body {
 
 .converter-header {
   display: grid;
-  grid-template-columns: 1fr auto;
   gap: 1rem;
-  align-items: start;
 }
 
 #appearance-settings {
-  grid-column: 2;
   grid-row: 1;
-  justify-self: end;
-}
-
-#appearance-settings .appearance-panel {
-  left: auto;
-  right: 0;
+  width: 100%;
 }
 
 .converter-heading {
-  grid-column: 1 / -1;
   grid-row: 2;
   text-align: center;
 }
