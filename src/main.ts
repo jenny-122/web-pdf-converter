@@ -1,6 +1,7 @@
-import "./appearance.css";
+import "web-project-toolkit/appearance.css";
+import "web-project-toolkit/layout.css";
 import "./style.css";
-import { mountAppearanceSettings } from "./settings";
+import { mountAppearanceSettings } from "web-project-toolkit/settings";
 import { extractPdfText, loadPdf } from "./pdf";
 
 const app = document.querySelector<HTMLElement>("#app");
@@ -11,15 +12,16 @@ if (!app) {
 
 app.innerHTML = `
   <section class="converter">
-    <header class="converter-header">
-      <div id="appearance-settings"></div>
+    <header class="toolkit-header">
+      <div id="appearance-settings" class="toolkit-header__controls"></div>
 
-      <div class="converter-heading">
+      <div class="toolkit-header__heading">
         <h1>Web PDF Converter</h1>
-        <p>Extract text from text-based PDF files.</p>
+        <p class="toolkit-header__subtitle">Extract text from text-based PDF files.</p>
       </div>
     </header>
 
+    <div class="converter-content">
     <div class="file-actions">
       <button id="choose-pdf" type="button">
         Choose a PDF
@@ -46,6 +48,7 @@ app.innerHTML = `
     </p>
 
     <pre id="text-preview" class="preview" hidden></pre>
+    </div>
   </section>
 `;
 

@@ -9,7 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "pdfjs-dist": "^6.5.438"
+    "pdfjs-dist": "^6.5.438",
+    "web-project-toolkit": "github:jenny-122/web-project-toolkit#7b940b8f297d2f8d9c942ada206bac90ed6984a7"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

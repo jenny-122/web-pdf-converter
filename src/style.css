@@ -10,32 +10,11 @@ body {
   color: var(--text-color);
 }
 
-#app {
-  width: min(100% - 2rem, 48rem);
-  margin: 0 auto;
-}
-
 .converter { padding: 3rem 0; }
 
-.converter-header {
-  display: grid;
-  gap: 1rem;
-}
-
-#appearance-settings {
-  grid-row: 1;
-  width: 100%;
-}
-
-.converter-heading {
-  grid-row: 2;
-  text-align: center;
-}
-
-.converter h1 { margin: 0; }
-.converter-heading p {
-  margin-bottom: 0;
-  color: var(--muted-color);
+.converter-content {
+  width: min(100%, 48rem);
+  margin-inline: auto;
 }
 
 .file-actions {
