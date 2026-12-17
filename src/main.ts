@@ -100,13 +100,31 @@ clearButton.addEventListener("click", () => {
   preview.hidden = true;
 });
 
-downloadButton.addEventListener("click", () => {
+downloadButton.addEventListener("click", async () => {
   if (!extractedText) return;
 
-  const blob = new Blob([extractedText], {
+  const output = new File([extractedText], downloadName, {
     type: "text/plain;charset=utf-8",
   });
-  const url = URL.createObjectURL(blob);
+
+  const useShareSheet =
+    window.matchMedia("(pointer: coarse)").matches &&
+    navigator.canShare?.({ files: [output] });
+
+  if (useShareSheet) {
+    try {
+      await navigator.share({ files: [output] });
+      return;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return;
+      }
+
+      console.error(error);
+    }
+  }
+
+  const url = URL.createObjectURL(output);
   const link = document.createElement("a");
 
   link.href = url;
