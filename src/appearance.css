@@ -159,6 +159,13 @@ mark {
   font: inherit;
 }
 
+@media (max-width: 640px) {
+  .appearance-panel {
+    left: 0;
+    right: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   body, .appearance-button, .appearance-panel, .appearance-panel select {
     transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
