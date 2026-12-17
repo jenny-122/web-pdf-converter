@@ -14,7 +14,7 @@ app.innerHTML = `
     <header class="converter-header">
       <div>
         <h1>Web PDF Converter</h1>
-        <p>Convert text-based PDF files to plain text or Markdown.</p>
+        <p>Extract text from text-based PDF files.</p>
       </div>
       <div id="appearance-settings"></div>
     </header>
@@ -26,6 +26,10 @@ app.innerHTML = `
 
       <button id="clear-pdf" type="button" hidden>
         Clear
+      </button>
+
+      <button id="download-text" type="button" hidden>
+        Download .txt
       </button>
     </div>
 
@@ -50,10 +54,20 @@ const chooseButton =
   document.querySelector<HTMLButtonElement>("#choose-pdf");
 const clearButton =
   document.querySelector<HTMLButtonElement>("#clear-pdf");
+const downloadButton =
+  document.querySelector<HTMLButtonElement>("#download-text");
 const status = document.querySelector<HTMLElement>("#pdf-status");
 const preview = document.querySelector<HTMLElement>("#text-preview");
 
-if (!appearanceHost || !fileInput || !chooseButton || !clearButton || !status || !preview) {
+if (
+  !appearanceHost ||
+  !fileInput ||
+  !chooseButton ||
+  !clearButton ||
+  !downloadButton ||
+  !status ||
+  !preview
+) {
   throw new Error("converter elements not found");
 }
 
@@ -61,21 +75,47 @@ mountAppearanceSettings(appearanceHost, {
   storageKey: "pdf-converter:appearance",
 });
 
+let extractedText = "";
+let downloadName = "";
+let extractionId = 0;
+
 chooseButton.addEventListener("click", () => {
   fileInput.value = "";
   fileInput.click();
 });
 
 clearButton.addEventListener("click", () => {
+  extractionId++;
   fileInput.value = "";
+  extractedText = "";
+  downloadName = "";
 
   chooseButton.textContent = "Choose a PDF";
   clearButton.hidden = true;
+  downloadButton.hidden = true;
 
   status.textContent = "No PDF selected.";
 
   preview.textContent = "";
   preview.hidden = true;
+});
+
+downloadButton.addEventListener("click", () => {
+  if (!extractedText) return;
+
+  const blob = new Blob([extractedText], {
+    type: "text/plain;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = downloadName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 fileInput.addEventListener("change", async () => {
@@ -84,6 +124,13 @@ fileInput.addEventListener("change", async () => {
   if (!file) {
     return;
   }
+
+  const currentExtraction = ++extractionId;
+  extractedText = "";
+  downloadName = "";
+  downloadButton.hidden = true;
+  clearButton.hidden = true;
+  chooseButton.textContent = "Choose a PDF";
 
   preview.hidden = true;
   preview.textContent = "";
@@ -94,12 +141,16 @@ fileInput.addEventListener("change", async () => {
     const pdf = await loadPdf(file);
 
     try {
+      if (currentExtraction !== extractionId) return;
+
       const pageLabel = pdf.numPages === 1 ? "page" : "pages";
 
       status.textContent =
         `Extracting text from ${pdf.numPages} ${pageLabel}...`;
 
       const text = await extractPdfText(pdf);
+
+      if (currentExtraction !== extractionId) return;
 
       if (!text.trim()) {
         status.textContent = `${file.name} · No selectable text found.`;
@@ -108,6 +159,9 @@ fileInput.addEventListener("change", async () => {
 
       status.textContent =
         `${file.name} · ${pdf.numPages} ${pageLabel} · Text extracted`;
+
+      extractedText = text;
+      downloadName = file.name.replace(/\.pdf$/i, "") + ".txt";
 
       const previewLimit = 8000;
       const previewText = text.slice(0, previewLimit);
@@ -118,6 +172,7 @@ fileInput.addEventListener("change", async () => {
           : previewText;
 
       preview.hidden = false;
+      downloadButton.hidden = false;
 
       chooseButton.textContent = "Change PDF";
       clearButton.hidden = false;
@@ -126,6 +181,8 @@ fileInput.addEventListener("change", async () => {
     }
   } catch (error) {
     console.error(error);
-    status.textContent = "Could not process this PDF.";
+    if (currentExtraction === extractionId) {
+      status.textContent = "Could not process this PDF.";
+    }
   }
 });
