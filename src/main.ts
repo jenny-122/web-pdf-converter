@@ -12,11 +12,12 @@ if (!app) {
 app.innerHTML = `
   <section class="converter">
     <header class="converter-header">
-      <div>
+      <div id="appearance-settings"></div>
+
+      <div class="converter-heading">
         <h1>Web PDF Converter</h1>
         <p>Extract text from text-based PDF files.</p>
       </div>
-      <div id="appearance-settings"></div>
     </header>
 
     <div class="file-actions">
@@ -171,12 +172,12 @@ fileInput.addEventListener("change", async () => {
       if (currentExtraction !== extractionId) return;
 
       if (!text.trim()) {
-        status.textContent = `${file.name} · No selectable text found.`;
+        status.textContent = `${file.name}\nNo selectable text found.`;
         return;
       }
 
       status.textContent =
-        `${file.name} · ${pdf.numPages} ${pageLabel} · Text extracted`;
+        `${file.name}\n${pdf.numPages} ${pageLabel} · Text extracted`;
 
       extractedText = text;
       downloadName = file.name.replace(/\.pdf$/i, "") + ".txt";
