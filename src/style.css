@@ -40,7 +40,8 @@ body {
 }
 
 #clear-pdf,
-#download-text {
+#download-text,
+#download-markdown {
   background: var(--surface-color);
   color: var(--text-color);
 }

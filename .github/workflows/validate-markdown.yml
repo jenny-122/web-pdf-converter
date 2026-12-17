@@ -1,0 +1,26 @@
+name: validate markdown export
+
+on:
+  push:
+    branches: [markdown-export]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      - name: set up node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: install dependencies
+        run: npm install
+      - name: test markdown formatting
+        run: npm test
+      - name: build site
+        run: npm run build

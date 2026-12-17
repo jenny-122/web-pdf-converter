@@ -3,6 +3,7 @@ import "web-project-toolkit/layout.css";
 import "./style.css";
 import { mountAppearanceSettings } from "web-project-toolkit/settings";
 import { extractPdfText, loadPdf } from "./pdf";
+import { toMarkdown } from "./markdown";
 
 const app = document.querySelector<HTMLElement>("#app");
 
@@ -17,7 +18,7 @@ app.innerHTML = `
 
       <div class="toolkit-header__heading">
         <h1>Web PDF Converter</h1>
-        <p class="toolkit-header__subtitle">Extract text from text-based PDF files.</p>
+        <p class="toolkit-header__subtitle">Extract text or basic Markdown from text-based PDF files.</p>
       </div>
     </header>
 
@@ -33,6 +34,10 @@ app.innerHTML = `
 
       <button id="download-text" type="button" hidden>
         Download .txt
+      </button>
+
+      <button id="download-markdown" type="button" hidden>
+        Download .md
       </button>
     </div>
 
@@ -60,6 +65,8 @@ const clearButton =
   document.querySelector<HTMLButtonElement>("#clear-pdf");
 const downloadButton =
   document.querySelector<HTMLButtonElement>("#download-text");
+const markdownButton =
+  document.querySelector<HTMLButtonElement>("#download-markdown");
 const status = document.querySelector<HTMLElement>("#pdf-status");
 const preview = document.querySelector<HTMLElement>("#text-preview");
 
@@ -69,6 +76,7 @@ if (
   !chooseButton ||
   !clearButton ||
   !downloadButton ||
+  !markdownButton ||
   !status ||
   !preview
 ) {
@@ -81,6 +89,7 @@ mountAppearanceSettings(appearanceHost, {
 
 let extractedText = "";
 let downloadName = "";
+let sourceFileName = "";
 let extractionId = 0;
 
 chooseButton.addEventListener("click", () => {
@@ -93,10 +102,12 @@ clearButton.addEventListener("click", () => {
   fileInput.value = "";
   extractedText = "";
   downloadName = "";
+  sourceFileName = "";
 
   chooseButton.textContent = "Choose a PDF";
   clearButton.hidden = true;
   downloadButton.hidden = true;
+  markdownButton.hidden = true;
 
   status.textContent = "No PDF selected.";
 
@@ -104,12 +115,8 @@ clearButton.addEventListener("click", () => {
   preview.hidden = true;
 });
 
-downloadButton.addEventListener("click", async () => {
-  if (!extractedText) return;
-
-  const output = new File([extractedText], downloadName, {
-    type: "text/plain;charset=utf-8",
-  });
+async function saveOutput(content: string, name: string, mimeType: string) {
+  const output = new File([content], name, { type: mimeType });
 
   const useShareSheet =
     window.matchMedia("(pointer: coarse)").matches &&
@@ -138,6 +145,19 @@ downloadButton.addEventListener("click", async () => {
   link.remove();
 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+downloadButton.addEventListener("click", async () => {
+  if (!extractedText) return;
+  await saveOutput(extractedText, downloadName, "text/plain;charset=utf-8");
+});
+
+markdownButton.addEventListener("click", async () => {
+  if (!extractedText || !sourceFileName) return;
+
+  const markdown = toMarkdown(extractedText, sourceFileName);
+  const name = sourceFileName.replace(/\.pdf$/i, "") + ".md";
+  await saveOutput(markdown, name, "text/markdown;charset=utf-8");
 });
 
 fileInput.addEventListener("change", async () => {
@@ -150,7 +170,9 @@ fileInput.addEventListener("change", async () => {
   const currentExtraction = ++extractionId;
   extractedText = "";
   downloadName = "";
+  sourceFileName = "";
   downloadButton.hidden = true;
+  markdownButton.hidden = true;
   clearButton.hidden = true;
   chooseButton.textContent = "Choose a PDF";
 
@@ -183,6 +205,7 @@ fileInput.addEventListener("change", async () => {
         `${file.name}\n${pdf.numPages} ${pageLabel} · Text extracted`;
 
       extractedText = text;
+      sourceFileName = file.name;
       downloadName = file.name.replace(/\.pdf$/i, "") + ".txt";
 
       const previewLimit = 8000;
@@ -195,6 +218,7 @@ fileInput.addEventListener("change", async () => {
 
       preview.hidden = false;
       downloadButton.hidden = false;
+      markdownButton.hidden = false;
 
       chooseButton.textContent = "Change PDF";
       clearButton.hidden = false;
