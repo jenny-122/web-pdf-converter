@@ -98,6 +98,8 @@ body {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   text-align: left;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (max-width: 640px) {
