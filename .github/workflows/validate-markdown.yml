@@ -2,7 +2,7 @@ name: validate markdown export
 
 on:
   push:
-    branches: [markdown-export]
+    branches: [markdown-export, preview-tabs]
   workflow_dispatch:
 
 permissions:
