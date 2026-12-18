@@ -52,7 +52,17 @@ app.innerHTML = `
       No PDF selected.
     </p>
 
-    <pre id="text-preview" class="preview" hidden></pre>
+    <div id="preview-tabs" class="preview-tabs" role="tablist" aria-label="Preview format" hidden>
+      <button id="text-preview-tab" type="button" role="tab"
+              aria-controls="text-preview" aria-selected="true" tabindex="0">Text</button>
+      <button id="markdown-preview-tab" type="button" role="tab"
+              aria-controls="markdown-preview" aria-selected="false" tabindex="-1">Markdown</button>
+    </div>
+
+    <pre id="text-preview" class="preview" role="tabpanel"
+         aria-labelledby="text-preview-tab" hidden></pre>
+    <pre id="markdown-preview" class="preview" role="tabpanel"
+         aria-labelledby="markdown-preview-tab" hidden></pre>
     </div>
   </section>
 `;
@@ -69,6 +79,10 @@ const markdownButton =
   document.querySelector<HTMLButtonElement>("#download-markdown");
 const status = document.querySelector<HTMLElement>("#pdf-status");
 const preview = document.querySelector<HTMLElement>("#text-preview");
+const markdownPreview = document.querySelector<HTMLElement>("#markdown-preview");
+const previewTabs = document.querySelector<HTMLElement>("#preview-tabs");
+const textTab = document.querySelector<HTMLButtonElement>("#text-preview-tab");
+const markdownTab = document.querySelector<HTMLButtonElement>("#markdown-preview-tab");
 
 if (
   !appearanceHost ||
@@ -78,7 +92,11 @@ if (
   !downloadButton ||
   !markdownButton ||
   !status ||
-  !preview
+  !preview ||
+  !markdownPreview ||
+  !previewTabs ||
+  !textTab ||
+  !markdownTab
 ) {
   throw new Error("converter elements not found");
 }
@@ -88,9 +106,44 @@ mountAppearanceSettings(appearanceHost, {
 });
 
 let extractedText = "";
+let extractedMarkdown = "";
 let downloadName = "";
 let sourceFileName = "";
 let extractionId = 0;
+
+function selectPreview(mode: "text" | "markdown") {
+  const showText = mode === "text";
+  textTab.setAttribute("aria-selected", String(showText));
+  markdownTab.setAttribute("aria-selected", String(!showText));
+  textTab.tabIndex = showText ? 0 : -1;
+  markdownTab.tabIndex = showText ? -1 : 0;
+  preview.hidden = !showText;
+  markdownPreview.hidden = showText;
+}
+
+textTab.addEventListener("click", () => selectPreview("text"));
+markdownTab.addEventListener("click", () => selectPreview("markdown"));
+
+for (const tab of [textTab, markdownTab]) {
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+
+    const mode = tab === textTab ? "markdown" : "text";
+    const next = event.key === "Home" ? "text" :
+      event.key === "End" ? "markdown" : mode;
+
+    selectPreview(next);
+    (next === "text" ? textTab : markdownTab).focus();
+  });
+}
+
+function previewContent(content: string) {
+  const limit = 8000;
+  return content.length > limit
+    ? `${content.slice(0, limit)}\n\n[preview truncated]`
+    : content;
+}
 
 chooseButton.addEventListener("click", () => {
   fileInput.value = "";
@@ -101,6 +154,7 @@ clearButton.addEventListener("click", () => {
   extractionId++;
   fileInput.value = "";
   extractedText = "";
+  extractedMarkdown = "";
   downloadName = "";
   sourceFileName = "";
 
@@ -112,7 +166,10 @@ clearButton.addEventListener("click", () => {
   status.textContent = "No PDF selected.";
 
   preview.textContent = "";
+  markdownPreview.textContent = "";
   preview.hidden = true;
+  markdownPreview.hidden = true;
+  previewTabs.hidden = true;
 });
 
 async function saveOutput(content: string, name: string, mimeType: string) {
@@ -139,7 +196,7 @@ async function saveOutput(content: string, name: string, mimeType: string) {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = downloadName;
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
@@ -155,9 +212,8 @@ downloadButton.addEventListener("click", async () => {
 markdownButton.addEventListener("click", async () => {
   if (!extractedText || !sourceFileName) return;
 
-  const markdown = toMarkdown(extractedText, sourceFileName);
   const name = sourceFileName.replace(/\.pdf$/i, "") + ".md";
-  await saveOutput(markdown, name, "text/markdown;charset=utf-8");
+  await saveOutput(extractedMarkdown, name, "text/markdown;charset=utf-8");
 });
 
 fileInput.addEventListener("change", async () => {
@@ -169,6 +225,7 @@ fileInput.addEventListener("change", async () => {
 
   const currentExtraction = ++extractionId;
   extractedText = "";
+  extractedMarkdown = "";
   downloadName = "";
   sourceFileName = "";
   downloadButton.hidden = true;
@@ -177,7 +234,10 @@ fileInput.addEventListener("change", async () => {
   chooseButton.textContent = "Choose a PDF";
 
   preview.hidden = true;
+  markdownPreview.hidden = true;
+  previewTabs.hidden = true;
   preview.textContent = "";
+  markdownPreview.textContent = "";
 
   status.textContent = `Loading ${file.name}...`;
 
@@ -205,18 +265,14 @@ fileInput.addEventListener("change", async () => {
         `${file.name}\n${pdf.numPages} ${pageLabel} · Text extracted`;
 
       extractedText = text;
+      extractedMarkdown = toMarkdown(text, file.name);
       sourceFileName = file.name;
       downloadName = file.name.replace(/\.pdf$/i, "") + ".txt";
 
-      const previewLimit = 8000;
-      const previewText = text.slice(0, previewLimit);
-
-      preview.textContent =
-        text.length > previewLimit
-          ? `${previewText}\n\n[preview truncated]`
-          : previewText;
-
-      preview.hidden = false;
+      preview.textContent = previewContent(extractedText);
+      markdownPreview.textContent = previewContent(extractedMarkdown);
+      previewTabs.hidden = false;
+      selectPreview("text");
       downloadButton.hidden = false;
       markdownButton.hidden = false;
 

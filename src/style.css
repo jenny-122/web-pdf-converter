@@ -46,7 +46,9 @@ body {
   color: var(--text-color);
 }
 
-.file-actions button[hidden], .preview[hidden] { display: none; }
+.file-actions button[hidden],
+.preview[hidden],
+.preview-tabs[hidden] { display: none; }
 
 .status {
   margin-top: 1rem;
@@ -56,9 +58,37 @@ body {
   white-space: pre-line;
 }
 
+.preview-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.preview-tabs button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.preview-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--text-color);
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.preview-tabs button:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: -2px;
+}
+
 .preview {
   max-height: 24rem;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
   padding: 1rem;
   overflow: auto;
   border: 1px solid var(--border-color);
