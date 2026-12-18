@@ -112,6 +112,10 @@ let sourceFileName = "";
 let extractionId = 0;
 
 function selectPreview(mode: "text" | "markdown") {
+  if (!textTab || !markdownTab || !preview || !markdownPreview) {
+    throw new Error("preview elements not found");
+  }
+
   const showText = mode === "text";
   textTab.setAttribute("aria-selected", String(showText));
   markdownTab.setAttribute("aria-selected", String(!showText));
