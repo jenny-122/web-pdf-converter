@@ -10,7 +10,7 @@ body {
   color: var(--text-color);
 }
 
-.converter { padding: 3rem 0; }
+.converter { padding-block: 3rem; }
 
 .converter-content {
   width: min(100%, 48rem);
@@ -104,6 +104,6 @@ body {
 
 @media (max-width: 640px) {
   .converter {
-    padding: 2rem 0;
+    padding-block: 2rem;
   }
 }
