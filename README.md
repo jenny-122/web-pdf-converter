@@ -1,33 +1,34 @@
-# Web PDF Converter
+# web-pdf-converter
 
-A lightweight, browser-based tool for extracting plain text and converting text-based PDF documents to basic Markdown.
+A browser-based tool for extracting text from PDFs and converting it to basic Markdown.
 
-## Live Demo
+## live demo
 
-[Try Web PDF Converter](https://jenny-122.github.io/web-pdf-converter/)
+[Try Web PDF Converter now](https://jenny-122.github.io/web-pdf-converter/)
 
-## Features
+## features
 
-- PDF text extraction directly in the browser
-- Plain text and Markdown previews
-- Downloadable `.txt` and `.md` files
-- Responsive layout and customizable appearance
-- Local file processing without uploading PDFs to a server
+- extract text from a PDF
+- preview the extracted text and Markdown
+- download either format (`.txt` or `.md`)
+- customize the appearance
 
-## Built With
+PDFs are processed locally in the browser without uploading the files to a server.
+
+## dependencies
 
 - TypeScript
 - Vite
 - PDF.js
-- [Web Project Toolkit](https://github.com/jenny-122/web-project-toolkit)
+- [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit)
 
-## Local Development
+## local development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Limitations
+## limitations
 
-Designed for text-based PDFs. Scanned documents require OCR, and complex document formatting may not be fully preserved.
+The converter works with text-based PDFs. Scanned PDFs require OCR, and complex formatting may not be preserved when converting to Markdown.
