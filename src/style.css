@@ -1,19 +1,18 @@
 :root {
   --radius: 0.5rem;
+  --converter-content-width: clamp(48rem, 55vw, 112rem);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--background-color);
-  color: var(--text-color);
 }
 
-.converter { padding-block: 3rem; }
+.converter { padding-block: var(--toolkit-section-spacing) 2rem; }
 
 .converter-content {
-  width: min(100%, 48rem);
+  width: min(100%, var(--converter-content-width));
   margin-inline: auto;
 }
 
@@ -21,15 +20,18 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: var(--toolkit-section-spacing);
+  margin-top: var(--toolkit-section-spacing);
 }
 
 .file-actions button {
-  padding: 0.75rem 1rem;
+  min-height: var(--toolkit-input-height);
+  padding: 0.4em 0.75em;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   font: inherit;
+  font-size: var(--toolkit-button-label-size);
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -51,7 +53,7 @@ body {
 .preview-tabs[hidden] { display: none; }
 
 .status {
-  margin-top: 1rem;
+  margin-top: var(--toolkit-section-spacing);
   text-align: center;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -60,18 +62,21 @@ body {
 
 .preview-tabs {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
+  gap: var(--toolkit-section-spacing);
+  margin-top: var(--toolkit-section-spacing);
   border-bottom: 1px solid var(--border-color);
 }
 
 .preview-tabs button {
-  padding: 0.65rem 1rem;
+  min-height: var(--toolkit-input-height);
+  padding: 0.4em 0.75em;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted-color);
   font: inherit;
+  font-size: var(--toolkit-button-label-size);
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -87,15 +92,16 @@ body {
 }
 
 .preview {
-  max-height: 24rem;
-  margin-top: 0.75rem;
-  padding: 1rem;
+  max-height: clamp(24rem, 40vw, 48rem);
+  margin-top: var(--toolkit-section-spacing);
+  padding: var(--toolkit-section-spacing);
   overflow: auto;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   background: var(--surface-color);
   color: var(--text-color);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
   text-align: left;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -103,7 +109,7 @@ body {
 }
 
 @media (max-width: 640px) {
-  .converter {
-    padding-block: 2rem;
+  .file-actions button {
+    flex: 1 1 40%;
   }
 }

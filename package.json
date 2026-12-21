@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "pdfjs-dist": "^6.5.438",
-    "web-project-toolkit": "github:jenny-122/web-project-toolkit#18750332cb34511607d440054ba78358626cee1f"
+    "web-project-toolkit": "github:jenny-122/web-project-toolkit#243152866e21587d00e556dd5091f5f7c4420e4b"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
