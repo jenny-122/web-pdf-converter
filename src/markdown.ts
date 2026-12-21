@@ -41,7 +41,7 @@ function formatPage(text: string): string {
     if (sectionHeading.test(line)) {
       flushParagraph();
       flushList();
-      blocks.push(`### ${escapeMarkdown(line)}`);
+      blocks.push(`## ${escapeMarkdown(line)}`);
       continue;
     }
 
@@ -71,11 +71,11 @@ export function toMarkdown(text: string, filename: string): string {
   const title = filename.replace(/\.pdf$/i, "") || "Converted PDF";
   const output = [`# ${escapeMarkdown(title)}`];
 
-  text.split("\n\n").forEach((page, index) => {
+  text.split("\n\n").forEach((page) => {
     const content = formatPage(page);
     if (!content) return;
 
-    output.push(`## Page ${index + 1}`, content);
+    output.push(content);
   });
 
   return output.join("\n\n") + "\n";
