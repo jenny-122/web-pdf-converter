@@ -1,6 +1,6 @@
 :root {
   --radius: 0.5rem;
-  --converter-content-width: clamp(48rem, 55vw, 112rem);
+  --converter-content-width: clamp(48rem, 74vw, 160rem);
 }
 
 * { box-sizing: border-box; }
@@ -106,6 +106,19 @@ body {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+@media (min-width: 641px) {
+  .preview {
+    min-height: clamp(16rem, 42vh, 42rem);
+    max-height: clamp(24rem, 60vh, 60rem);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .converter-content {
+    width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
